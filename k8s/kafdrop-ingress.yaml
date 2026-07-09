@@ -1,0 +1,16 @@
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: kafdrop-ingress
+  namespace: kafka-cluster
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: web
+spec:
+  entryPoints:
+    - web
+  routes:
+    - match: Host(`kafdrop.lab`) 
+      kind: Rule
+      services:
+        - name: kafdrop-svc
+          port: 9000
