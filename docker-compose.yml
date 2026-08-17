@@ -2,6 +2,7 @@ services:
   zookeeper:
     image: confluentinc/cp-zookeeper:latest
     container_name: zookeeper
+    restart: unless-stopped
     networks:
       - k3d-dev
     environment:
@@ -19,6 +20,7 @@ services:
   kafka:
     image: confluentinc/cp-kafka:7.6.1
     container_name: kafka_server
+    restart: unless-stopped
     depends_on:
       - zookeeper
     networks:
